@@ -83,6 +83,14 @@ document.addEventListener('click', function (e) {
   document.dispatchEvent(new CustomEvent('dhi:conversion', { detail: { type: el.getAttribute('data-conversion') } }));
 });
 
+/* Meta (Facebook) Pixel: a tap on any Call or Text button counts as "Contact". */
+document.addEventListener('dhi:conversion', function (e) {
+  var t = e.detail && e.detail.type;
+  if (window.fbq && (t === 'call' || t === 'text')) {
+    fbq('track', 'Contact', { content_name: t === 'call' ? 'Call tap' : 'Text tap' });
+  }
+});
+
 /**
  * Lazy, muted, looping YouTube videos that play only while on screen.
  * Markup: <div class="video-short" data-yt="ID" data-title="..."> with a plain
