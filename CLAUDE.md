@@ -46,7 +46,7 @@ Read this first in any new chat about this site or the owner's ads.
 - **Google Ads (sofa page only):** Google tag `AW-18533660310` in the `<head>` of `/sofa-cleaning-deal`; every Call/Text tap
   fires the conversion "Call or text tap" (`send_to: AW-18533660310/lXVOCM7kvrgdEJbtxIVF`) inside the same click handler as
   the Netlify tap alert. Campaign "Sofa Cleaning – DFW" (Search, exact match, 30 mi around Dallas, $35/day, launched Nov 2026).
-- **Meta (Facebook) Pixel** `1310440242665693` on every page (Dec 2026), right after the OpenAI pixel in `<head>`. Events: PageView on every page; `Contact` on any Call/Text tap (in `js/main.js`, via the `dhi:conversion` event); `Lead` (with the estimated price as value) when the window-cleaning booking form is sent (`window-cleaning.html`). For the planned Facebook window ad: Leads (website) goal sending people to `/window-cleaning`, wealthier DFW cities/ZIPs, Advantage+ audience off.
+- **Meta (Facebook) Pixel** `1820527815897934` on every page (Dec 2026), right after the OpenAI pixel in `<head>`. Events: PageView on every page; `Contact` on any Call/Text tap (in `js/main.js`, via the `dhi:conversion` event); `Lead` (with the estimated price as value) when the window-cleaning booking form is sent (`window-cleaning.html`). For the planned Facebook window ad: Leads (website) goal sending people to `/window-cleaning`, wealthier DFW cities/ZIPs, Advantage+ audience off.
 - **Not installed yet:** Google tag on the other pages.
 - Facebook ads run from the "Dallas Home Improvement" Facebook page.
 
