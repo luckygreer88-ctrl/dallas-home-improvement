@@ -986,3 +986,6 @@ body.holiday-theme .price-card { border-color: #1f5c3a; }
 @media (max-width: 370px) {
   .rv-head { gap: 5px; } .rvl-score { font-size: 1.05rem; } .rvl-stars { font-size: 0.82rem; letter-spacing: 0; } .rvl-txt { font-size: 0.8rem; }
 }
+
+/* Smaller before/after photos on phones (furniture page): about 1.7 photos visible, swipe for more, same as the sofa deal page */
+@media (max-width: 640px) { .gallery.gallery-sm { scroll-padding: 0 24px; } .gallery.gallery-sm .gallery-item { flex-basis: 58%; } }
