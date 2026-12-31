@@ -10,7 +10,7 @@ Read this first in any new chat about this site or the owner's ads.
 - **Replies to calls/texts:** 8 AM – 10 PM (Google Ads schedule matches)
 - **Services (one page each):** window cleaning (plus a window-cleaning tips page), pressure washing, gutter cleaning,
   furniture/upholstery cleaning, carpet cleaning, dryer vent cleaning, junk removal, post-construction cleaning
-- **Reviews:** Thumbtack review widget on the home page; Google Business profile link (share.google)
+- **Reviews:** Thumbtack review widget on the home page. Google Place ID `ChIJCfmTv46zToYRpzeSWZ6QGjQ`; all "Google reviews" links use the reviews-only page `https://search.google.com/local/reviews?placeid=ChIJCfmTv46zToYRpzeSWZ6QGjQ` (owner tested it on phone and laptop, Dec 2026). The JSON-LD `sameAs` keeps the profile link (share.google). Furniture page has the same 9 before/after photos and 3 Google review cards as the sofa deal page.
 - **Owner:** prefers plain-word, one-step-at-a-time instructions. Ask for
   screenshots when guiding them through a website's screens.
 
