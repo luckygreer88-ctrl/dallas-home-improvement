@@ -957,3 +957,32 @@ body.holiday-theme .price-card { border-color: #1f5c3a; }
 @media (max-width: 900px) {
   body.has-sticky-bar .nav-cta .btn-primary { display: none; }
 }
+
+/* Google review cards (furniture cleaning page; same look as the sofa deal page) */
+.stars-inline { color: var(--amber-500); letter-spacing: 1px; }
+
+.review-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); max-width: 1000px; margin: 0 auto; }
+.review-card { margin: 0; background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
+  padding: 20px; display: flex; flex-direction: column; }
+.review-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.review-top .review-stars { margin-bottom: 0; }
+.review-g { display: inline-flex; flex: none; }
+.review-g svg { display: block; }
+.review-stars { color: var(--amber-500); letter-spacing: 2px; font-size: 1.05rem; margin-bottom: 8px; }
+.review-card blockquote { margin: 0 0 14px; color: var(--navy-900); font-size: 1rem; line-height: 1.55; flex: 1; }
+.review-card figcaption { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.9rem; }
+.review-card .who { display: inline-flex; align-items: center; gap: 10px; }
+.review-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 2px var(--white), 0 0 0 3px var(--gray-200); }
+.review-card .who { font-weight: 700; color: var(--navy-800); }
+.review-card figcaption a { color: var(--teal-500); font-weight: 600; white-space: nowrap; }
+.review-more { text-align: center; margin: 24px 0 0; }
+
+/* ---- Google review heading, one line: 5.0 stars · 145 Google reviews ("Google" in its colors) ---- */
+.rv-head { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0 auto 26px; white-space: nowrap; text-decoration: none; }
+.rvl-score { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; color: var(--navy-900); }
+.rvl-stars { color: #FBBC05; font-size: 1.05rem; letter-spacing: 1px; }
+.rvl-txt { font-weight: 700; font-size: 0.95rem; color: var(--navy-800); }
+.rvl-txt .gw b { font-weight: 800; }
+@media (max-width: 370px) {
+  .rv-head { gap: 5px; } .rvl-score { font-size: 1.05rem; } .rvl-stars { font-size: 0.82rem; letter-spacing: 0; } .rvl-txt { font-size: 0.8rem; }
+}
