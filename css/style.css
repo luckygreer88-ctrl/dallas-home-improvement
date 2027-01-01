@@ -989,3 +989,11 @@ body.holiday-theme .price-card { border-color: #1f5c3a; }
 
 /* Smaller before/after photos on phones (furniture page): about 1.7 photos visible, swipe for more, same as the sofa deal page */
 @media (max-width: 640px) { .gallery.gallery-sm { scroll-padding: 0 24px; } .gallery.gallery-sm .gallery-item { flex-basis: 58%; } }
+
+/* Small Google reviews link under each page title (owner picked option A, Jan 2027) */
+.hero-g-link { display: inline-flex; align-items: center; gap: 8px; margin: 2px 0 14px; color: #fff; font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+.hero-g-link svg { flex: none; display: block; }
+.hero-g-link .hg-stars { color: #FBBC05; letter-spacing: 1px; white-space: nowrap; }
+.hero-g-link .hg-txt { white-space: nowrap; }
+.hero-g-link:hover u { color: #f2a93b; }
+@media (max-width: 370px) { .hero-g-link { font-size: 0.85rem; gap: 6px; } .hero-g-link .hg-stars { letter-spacing: 0; } }
