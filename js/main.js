@@ -132,7 +132,7 @@ document.addEventListener('dhi:conversion', function (e) {
           var id = box.getAttribute('data-yt');
           frame = document.createElement('iframe');
           frame.src = 'https://www.youtube-nocookie.com/embed/' + id +
-            '?autoplay=' + (reduceMotion ? 0 : 1) +
+            '?autoplay=1' +
             '&mute=1&loop=1&playlist=' + id +
             '&playsinline=1&controls=1&rel=0&enablejsapi=1';
           frame.title = box.getAttribute('data-title') || 'Window cleaning video';
@@ -143,7 +143,7 @@ document.addEventListener('dhi:conversion', function (e) {
           });
           box.innerHTML = '';
           box.appendChild(frame);
-        } else if (!reduceMotion) {
+        } else {
           send(frame, 'playVideo');
         }
       } else if (frame) {
@@ -153,4 +153,31 @@ document.addEventListener('dhi:conversion', function (e) {
   }, { threshold: 0.5 });
 
   boxes.forEach(function (box) { observer.observe(box); });
+})();
+
+/* Every other YouTube video on the site (plain iframes): they already have autoplay, mute and loop in their
+   address. As a backup, restart a video the moment it ends, because YouTube's own loop sometimes stops. */
+(function () {
+  var frames = Array.prototype.filter.call(document.querySelectorAll('iframe'), function (f) {
+    return /youtube(-nocookie)?\.com\/embed\//.test(f.src) && !f.closest('.yt-lazy, .video-short');
+  });
+  if (!frames.length) return;
+  frames.forEach(function (f, i) {
+    if (f.src.indexOf('enablejsapi=1') === -1) f.src += (f.src.indexOf('?') === -1 ? '?' : '&') + 'enablejsapi=1';
+    f.addEventListener('load', function () {
+      try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'loop-' + i }), '*'); } catch (err) {}
+    });
+  });
+  window.addEventListener('message', function (e) {
+    if (!/youtube(-nocookie)?\.com$/.test(e.origin.replace(/^https?:\/\//, ''))) return;
+    var d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (err) { return; }
+    var state = d && (d.event === 'onStateChange' ? d.info : (d.info && d.info.playerState));
+    if (state !== 0) return;
+    frames.forEach(function (f) {
+      if (f.contentWindow !== e.source) return;
+      ['seekTo', 'playVideo'].forEach(function (fn) {
+        f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: fn === 'seekTo' ? [0, true] : [] }), '*');
+      });
+    });
+  });
 })();
